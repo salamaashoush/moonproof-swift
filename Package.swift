@@ -15,8 +15,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "moonproofFFI",
-            url: "https://github.com/salamaashoush/moonproof/releases/download/v0.2.1/moonproofFFI.xcframework.zip",
-            checksum: "3907f70a7baa7ed85c76df3b60351b89db8350e0c9bad8232a9c222f8c578195"
+            url: "https://github.com/salamaashoush/moonproof/releases/download/v0.2.2/moonproofFFI.xcframework.zip",
+            checksum: "002dd938f94ac4a6b660ccb23be8a8f33aa72a0652e2fe31ce01fffbd3de0d31"
         ),
         .target(
             name: "Moonproof",

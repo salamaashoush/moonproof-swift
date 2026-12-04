@@ -41102,6 +41102,17 @@ public func connectSync(network: String?, wallet: String?)throws  -> Chain  {
 })
 }
 /**
+ * Flush accumulated privacy audit results to `dir` (or `MOONPROOF_AUDIT_OUT`
+ * when `None`). No-op if neither is set.
+ */
+public func flushAudit(dir: String?)throws   {try rustCallWithError(FfiConverterTypeTestkitError_lift) {
+        uniffiCallStatus in
+    uniffi_moonproof_ffi_fn_func_flush_audit(
+        FfiConverterOptionString.lower(dir),uniffiCallStatus
+    )
+}
+}
+/**
  * Flush accumulated circuit coverage to `dir` (or `MOONPROOF_COVERAGE_OUT`
  * when `None`). No-op if neither is set.
  */
@@ -42860,6 +42871,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_moonproof_ffi_checksum_func_connect_sync() != 54489) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_moonproof_ffi_checksum_func_flush_audit() != 26083) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_moonproof_ffi_checksum_func_flush_coverage() != 20566) {
